@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>筒井筒 ～平安時代の恋と選択～</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ overflow-x:hidden;
+ font-family:"Yu Gothic","Meiryo",sans-serif;
+ background:#16131c;
+}
+
+#background{
+ width:100%;
+ min-height:100vh;
+ background-image:url("title.png");
+ background-size:cover;
+ background-position:center;
+ background-repeat:no-repeat;
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+}
+
+#titleScreen{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.15);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ color:white;
+ z-index:9999;
+ overflow-y:auto;
+ padding:20px;
+ text-align:center;
+}
+
+#titleScreen h1{
+ font-size:56px;
+ color:#FFD700;
+ margin:0;
+ text-shadow:
+  0 0 10px #FFD700,
+  0 0 25px #FFD700;
+ animation:glow 2s infinite alternate;
+}
+
+#titleScreen h2{
+ margin-bottom:15px;
+}
+
+@keyframes glow{
+ from{
+  text-shadow:
+   0 0 10px #FFD700,
+   0 0 25px #FFD700;
+ }
+ to{
+  text-shadow:
+   0 0 20px #FFD700,
+   0 0 50px #FFD700;
+ }
+}
+
+#startButton,
+#galleryButton,
+#aboutButton{
+ padding:14px 24px;
+ font-size:24px;
+ cursor:pointer;
+ transition:.3s;
+ margin-top:8px;
+ max-width:100%;
+}
+
+#startButton:hover,
+#galleryButton:hover,
+#aboutButton:hover{
+ transform:scale(1.05);
+ background:#FFD700;
+ color:black;
+ box-shadow:0 0 20px #FFD700;
+}
+
+#textbox{
+ width:95%;
+ max-width:1300px;
+ margin-bottom:20px;
+ background:rgba(0,0,0,.68);
+ border-radius:12px;
+ padding:20px;
+ display:flex;
+ gap:20px;
+}
+
+#characterArea{
+ width:300px;
+ flex-shrink:0;
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+}
+
+#character{
+ transition:opacity .35s;
+ max-height:450px;
+ max-width:100%;
+ object-fit:contain;
+}
+
+#messageArea{
+ flex:1;
+ min-width:0;
+ color:white;
+}
+
+#speaker{
+ font-size:28px;
+ color:#FFD700;
+ margin-bottom:15px;
+}
+
+#text{
+ min-height:80px;
+ max-height:50vh;
+ overflow-y:auto;
+ font-size:30px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+#choices{
+ margin-top:15px;
+}
+
+.choiceBtn{
+ width:100%;
+ padding:24px;
+ margin-bottom:5px;
+ font-size:24px;
+ cursor:pointer;
+}
+
+#controls{
+ text-align:right;
+}
+
+#nextBtn{
+ padding:22px 36px;
+ font-size:24px;
+ cursor:pointer;
+}
+
+button:focus-visible{
+ outline:4px solid #FFD700;
+ outline-offset:3px;
+}
+
+/* スマートフォン・タブレット対応 */
+
+@media screen and (max-width:1200px){
+
+ body{
+  overflow:auto;
+ }
+
+ #background{
+  align-items:flex-start;
+  min-height:100vh;
+  height:auto;
+ }
+
+ #textbox{
+  width:98%;
+  flex-direction:column;
+  align-items:center;
+  padding:15px;
+  margin-top:10px;
+  margin-bottom:40px;
+ }
+
+ #characterArea{
+  width:100%;
+  justify-content:center;
+ }
+
+ #character{
+  width:auto;
+  max-width:90%;
+  max-height:35vh;
+ }
+
+ #messageArea{
+  width:100%;
+ }
+
+ #speaker{
+  font-size:clamp(25px,5vw,50px);
+  margin-bottom:15px;
+ }
+
+ #text{
+  font-size:clamp(23px,4.5vw,44px);
+  line-height:1.8;
+  max-height:none;
+ }
+
+ .choiceBtn{
+  font-size:clamp(21px,4vw,38px);
+  padding:20px;
+  margin-bottom:12px;
+ }
+
+ #nextBtn{
+  font-size:clamp(22px,4vw,38px);
+  padding:18px 30px;
+ }
+
+ #titleScreen h1{
+  font-size:clamp(40px,8vw,84px);
+ }
+
+ #titleScreen h2{
+  font-size:clamp(22px,4vw,42px);
+ }
+
+ #startButton,
+ #galleryButton,
+ #aboutButton{
+  font-size:clamp(21px,4vw,38px);
+  padding:20px;
+  width:90%;
+  max-width:500px;
+ }
+}
+
+@media screen and (max-width:480px){
+
+ #character{
+  max-height:28vh;
+ }
+
+ #textbox{
+  gap:8px;
+ }
+
+ #text{
+  font-size:23px;
+ }
+
+ #speaker{
+  font-size:26px;
+ }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- タイトル画面 -->
+
+<div id="titleScreen">
+
+
+<button id="startButton" type="button">
+▶ はじめから
+</button>
+
+<button id="galleryButton" type="button">
+▶ END図鑑
+</button>
+
+<button id="aboutButton" type="button">
+▶ 作品について
+</button>
+
+</div>
+
+
+<!-- ゲーム画面 -->
+
+<div id="background">
+
+<div id="textbox" style="display:none;">
+
+<div id="characterArea">
+
+<img
+ id="character"
+ src="筒井筒男(幼少期).png"
+ alt="登場人物"
+>
+
+</div>
+
+<div id="messageArea">
+
+<div id="speaker"></div>
+
+<div id="text" aria-live="polite"></div>
+
+<div id="choices"></div>
+
+<div id="controls">
+
+<button id="nextBtn" type="button">
+▶ 次へ
+</button>
+
+</div>
+
+</div>
+</div>
+</div>
+
+
+<script>
+
+/* =====================================
+   第1章 子ども時代
+===================================== */
+
+const story = [
+
+{
+ id:"ch1_01",
+ speaker:"章題",
+ text:"第1章　子ども時代",
+ bg:"well.png",
+ portrait:null
+},
+
+{
+ id:"ch1_02",
+ speaker:"語り",
+ text:"時は平安時代、田舎の屋敷に住む一人の少年がいた。",
+ portrait:"boy"
+},
+
+{
+ id:"ch1_03",
+ speaker:"語り",
+ text:"すると、女が話しかけてきた。",
+ portrait:"girl"
+},
+
+{
+ id:"ch1_04",
+ speaker:"女",
+ text:"私また身長伸びたんだ！いまはあんたより大きいよ！",
+ portrait:"girl"
+},
+
+{
+ id:"ch1_05",
+ speaker:"男",
+ text:"なんだと！？",
+ portrait:"boy"
+},
+
+{
+ id:"ch1_06",
+ speaker:"男",
+ text:"コイツにはよく身長を馬鹿にされる。悔しいからいつも背比べをして遊んでいる。",
+ portrait:"boy"
+},
+
+/* 選択① */
+
+{
+ id:"ch1_choice",
+ choice:true,
+
+ prompt:"選択①\n女が背くらべをしようと言った。\nどうする？",
+
+ choices:[
+  {
+   text:"喜んで応じる",
+   next:"ch1_yes"
+  },
+  {
+   text:"面倒だから断る",
+   next:"ch1_no"
+  }
+ ]
+},
+
+/* 喜んで応じる */
+
+{
+ id:"ch1_yes",
+ speaker:"語り",
+ text:"二人はいつものように背比べをして遊んだ。",
+ portrait:"boy",
+ next:"ch1_end"
+},
+
+/* 面倒だから断る */
+
+{
+ id:"ch1_no",
+ speaker:"女",
+ text:"えー。付き合い悪いなあ……。",
+ portrait:"girl"
+},
+
+{
+ id:"ch1_distance",
+ speaker:"語り",
+ text:"幼なじみとの距離が少し遠くなった",
+ portrait:null,
+ next:"ch1_end"
+},
+
+/* 第1章終了 */
+
+{
+ id:"ch1_end",
+ speaker:"章題",
+ text:"第1章　おわり\n\n第2章「成人」へ続く。",
+ portrait:null,
+ finish:true
+}
+
+];
+
+
+/* =====================================
+   キャラクター画像
+===================================== */
+
+const portraits = {
+
+ boy:"筒井筒男(幼少期).png",
+
+ girl:"筒井筒女(幼少期).png",
+
+ man:"筒井筒男.png",
+
+ wife:"筒井筒女.png"
+
+};
+
+
+/* =====================================
+   ゲーム基本設定
+===================================== */
+
+const indexById = new Map(
+ story.map((line,i)=>[line.id,i])
+);
+
+const speaker =
+ document.getElementById("speaker");
+
+const text =
+ document.getElementById("text");
+
+const choices =
+ document.getElementById("choices");
+
+const nextBtn =
+ document.getElementById("nextBtn");
+
+const character =
+ document.getElementById("character");
+
+const background =
+ document.getElementById("background");
+
+const textbox =
+ document.getElementById("textbox");
+
+const titleScreen =
+ document.getElementById("titleScreen");
+
+
+/* =====================================
+   END図鑑
+===================================== */
+
+const endingList = [
+ "すれ違う想い",
+ "変わらぬ幸せ",
+ "妻の大切さ"
+];
+
+let endingsSeen = [];
+
+try{
+
+ const saved = JSON.parse(
+  localStorage.getItem(
+   "tsutsuizutsu_endingsSeen"
+  ) || "[]"
+ );
+
+ if(Array.isArray(saved)){
+  endingsSeen = saved.filter(
+   x=>endingList.includes(x)
+  );
+ }
+
+}catch(e){}
+
+
+/* =====================================
+   文字送り
+===================================== */
+
+let current = 0;
+
+let typing = false;
+
+let fullMessage = "";
+
+let typingTimer = null;
+
+function typeText(message){
+
+ clearInterval(typingTimer);
+
+ fullMessage = message;
+
+ typing = true;
+
+ text.textContent = "";
+
+ let i = 0;
+
+ typingTimer = setInterval(()=>{
+
+  text.textContent += message.charAt(i++);
+
+  if(i >= message.length){
+
+   clearInterval(typingTimer);
+
+   typing = false;
+
+  }
+
+ },30);
+
+}
+
+
+/* =====================================
+   立ち絵切り替え
+===================================== */
+
+function setPortrait(key){
+
+ if(!key || !portraits[key]){
+
+  character.style.display = "none";
+
+  return;
+
+ }
+
+ character.style.display = "block";
+
+ character.src = portraits[key];
+
+ character.alt =
+  key==="girl" ? "幼少期の女" :
+  key==="boy" ? "幼少期の男" :
+  key==="wife" ? "妻" : "男";
+
+}
+
+
+/* =====================================
+   セリフ表示
+===================================== */
+
+function showLine(){
+
+ clearInterval(typingTimer);
+
+ typing = false;
+
+ const line = story[current];
+
+ if(!line)return;
+
+ choices.replaceChildren();
+
+ nextBtn.style.display = "inline-block";
+
+ if(line.bg){
+
+  background.style.backgroundImage =
+   `url("${line.bg}")`;
+
+ }
+
+ setPortrait(
+  line.portrait===undefined
+   ? "boy"
+   : line.portrait
+ );
+
+ if(line.choice){
+
+  speaker.textContent = "選択";
+
+  text.textContent = line.prompt;
+
+  nextBtn.style.display = "none";
+
+  line.choices.forEach(item=>{
+
+   addButton(
+    item.text,
+    ()=>jump(item.next)
+   );
+
+  });
+
+  return;
+
+ }
+
+ speaker.textContent = line.speaker;
+
+ typeText(line.text);
+
+ if(line.finish){
+
+  nextBtn.style.display = "none";
+
+  addButton(
+   "タイトルへ戻る",
+   showTitle
+  );
+
+ }
+
+}
+
+
+/* =====================================
+   シーン移動
+===================================== */
+
+function jump(id){
+
+ if(!indexById.has(id)){
+
+  console.error(
+   "不明なシーン:",
+   id
+  );
+
+  return;
+
+ }
+
+ current = indexById.get(id);
+
+ showLine();
+
+}
+
+
+/* =====================================
+   ボタン生成
+===================================== */
+
+function addButton(label,handler){
+
+ const btn =
+  document.createElement("button");
+
+ btn.type = "button";
+
+ btn.className = "choiceBtn";
+
+ btn.textContent = label;
+
+ btn.addEventListener(
+  "click",
+  handler
+ );
+
+ choices.appendChild(btn);
+
+}
+
+
+/* =====================================
+   次へボタン
+===================================== */
+
+nextBtn.addEventListener("click",()=>{
+
+ if(typing){
+
+  clearInterval(typingTimer);
+
+  text.textContent = fullMessage;
+
+  typing = false;
+
+  return;
+
+ }
+
+ const line = story[current];
+
+ if(line.next){
+
+  jump(line.next);
+
+  return;
+
+ }
+
+ if(current < story.length-1){
+
+  current++;
+
+  showLine();
+
+ }
+
+});
+
+
+/* =====================================
+   END図鑑・作品紹介
+===================================== */
+
+function openPanel(title,content){
+
+ titleScreen.style.display = "none";
+
+ textbox.style.display = "flex";
+
+ background.style.backgroundImage =
+  'url("title.png")';
+
+ setPortrait(null);
+
+ clearInterval(typingTimer);
+
+ typing = false;
+
+ speaker.textContent = title;
+
+ text.textContent = content;
+
+ choices.replaceChildren();
+
+ nextBtn.style.display = "none";
+
+ addButton(
+  "タイトルへ戻る",
+  showTitle
+ );
+
+}
+
+
+/* =====================================
+   タイトルへ戻る
+===================================== */
+
+function showTitle(){
+
+ clearInterval(typingTimer);
+
+ typing = false;
+
+ textbox.style.display = "none";
+
+ titleScreen.style.display = "flex";
+
+ background.style.backgroundImage =
+  'url("title.png")';
+
+}
+
+
+/* =====================================
+   ゲーム開始
+===================================== */
+
+document.getElementById("startButton")
+.addEventListener("click",()=>{
+
+ titleScreen.style.display = "none";
+
+ textbox.style.display = "flex";
+
+ current = 0;
+
+ background.style.backgroundImage =
+  'url("well.png")';
+
+ showLine();
+
+});
+
+
+/* =====================================
+   END図鑑表示
+===================================== */
+
+document.getElementById("galleryButton")
+.addEventListener("click",()=>{
+
+ openPanel(
+  "END図鑑",
+
+  `エンディング回収率 ${endingsSeen.length}/3
+
+${endingList.map(x=>
+ endingsSeen.includes(x)
+  ? "⭐ " + x
+  : "🔒 ???"
+).join("\n")}
+
+※エンディングは後続の章で実装します。`
+
+ );
+
+});
+
+
+/* =====================================
+   作品について
+===================================== */
+
+document.getElementById("aboutButton")
+.addEventListener("click",()=>{
+
+ openPanel(
+  "作品について",
+
+  `このゲームは『伊勢物語』「筒井筒」をもとにした選択型教材です。
+
+男の立場になって選択し、
+平安時代の文化や登場人物の心情について考えます。
+
+現在は第1章を実装しています。`
+
+ );
+
+});
+
+</script>
+
+</body>
+</html>
