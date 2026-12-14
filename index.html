@@ -81,6 +81,8 @@ body{
  transition:.3s;
  margin-top:8px;
  max-width:100%;
+ position:relative;
+ top:200px;
 }
 
 #startButton:hover,
@@ -104,18 +106,26 @@ body{
 }
 
 #characterArea{
- width:300px;
- flex-shrink:0;
+ position:absolute;
+ left:3%;
+ bottom:0;
+ width:40%;
+ height:85vh;
  display:flex;
  justify-content:center;
  align-items:flex-end;
+ pointer-events:none;
+ z-index:5;
 }
 
 #character{
- transition:opacity .35s;
- max-height:450px;
+ display:block;
+ width:auto;
+ height:100%;
  max-width:100%;
  object-fit:contain;
+ object-position:center bottom;
+ transition:opacity .35s;
 }
 
 #messageArea{
@@ -167,6 +177,53 @@ button:focus-visible{
  outline-offset:3px;
 }
 
+/* 背景と立ち絵の重なり順 */
+#background{
+ position:relative;
+ min-height:100vh;
+}
+
+#textbox{
+ position:relative;
+ z-index:10;
+}
+
+/* 立ち絵を会話欄の背後に配置 */
+#characterArea{
+ z-index:5;
+}
+
+/* スマートフォン対応 */
+@media screen and (max-width:1200px){
+
+ #characterArea{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:55%;
+  height:65vh;
+ }
+
+ #character{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:none;
+  object-fit:contain;
+  object-position:center bottom;
+ }
+
+}
+
+@media screen and (max-width:480px){
+
+ #characterArea{
+  width:70%;
+  height:55vh;
+ }
+
+}
+
 /* スマートフォン・タブレット対応 */
 
 @media screen and (max-width:1200px){
@@ -193,12 +250,6 @@ button:focus-visible{
  #characterArea{
   width:100%;
   justify-content:center;
- }
-
- #character{
-  width:auto;
-  max-width:90%;
-  max-height:35vh;
  }
 
  #messageArea{
@@ -247,10 +298,6 @@ button:focus-visible{
 
 @media screen and (max-width:480px){
 
- #character{
-  max-height:28vh;
- }
-
  #textbox{
   gap:8px;
  }
@@ -288,22 +335,21 @@ button:focus-visible{
 
 </div>
 
-
 <!-- ゲーム画面 -->
-
 <div id="background">
 
-<div id="textbox" style="display:none;">
-
-<div id="characterArea">
-
+<!-- 背景の手前に表示する立ち絵 -->
+<div id="characterArea" style="display:none;">
 <img
  id="character"
  src="筒井筒男(幼少期).png"
  alt="登場人物"
 >
-
 </div>
+
+<!-- 会話欄 -->
+<div id="textbox" style="display:none;">
+
 
 <div id="messageArea">
 
@@ -563,22 +609,24 @@ function typeText(message){
 
 function setPortrait(key){
 
+ const characterArea =
+ document.getElementById("characterArea");
+
  if(!key || !portraits[key]){
-
+  characterArea.style.display = "none";
   character.style.display = "none";
-
   return;
-
  }
 
+ characterArea.style.display = "flex";
  character.style.display = "block";
 
  character.src = portraits[key];
 
  character.alt =
-  key==="girl" ? "幼少期の女" :
-  key==="boy" ? "幼少期の男" :
-  key==="wife" ? "妻" : "男";
+ key==="girl" ? "幼少期の女" :
+ key==="boy" ? "幼少期の男" :
+ key==="wife" ? "妻" : "男";
 
 }
 
@@ -792,6 +840,8 @@ function showTitle(){
 
  background.style.backgroundImage =
   'url("title.png")';
+
+ setPortrait(null);
 
 }
 
