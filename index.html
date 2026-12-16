@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>筒井筒 ～平安時代の恋と選択～</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ overflow-x:hidden;
+ font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+ background:#16131c;
+}
+
+button{
+ font-family:"Yu Gothic","Meiryo",sans-serif;
+}
+
+#background{
+ width:100%;
+ min-height:100vh;
+ background-image:url("title.png");
+ background-size:cover;
+ background-position:center;
+ background-repeat:no-repeat;
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+}
+
+#titleScreen{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.15);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ color:white;
+ z-index:9999;
+ overflow-y:auto;
+ padding:20px;
+ text-align:center;
+}
+
+#titleScreen h1{
+ font-size:56px;
+ color:#FFD700;
+ margin:0;
+ text-shadow:
+  0 0 10px #FFD700,
+  0 0 25px #FFD700;
+ animation:glow 2s infinite alternate;
+}
+
+#titleScreen h2{
+ margin-bottom:15px;
+}
+
+@keyframes glow{
+ from{
+  text-shadow:
+   0 0 10px #FFD700,
+   0 0 25px #FFD700;
+ }
+ to{
+  text-shadow:
+   0 0 20px #FFD700,
+   0 0 50px #FFD700;
+ }
+}
+
+#startButton,
+#galleryButton,
+#aboutButton{
+ padding:14px 24px;
+ font-size:24px;
+ cursor:pointer;
+ transition:.3s;
+ margin-top:8px;
+ max-width:100%;
+ position:relative;
+ top:0;
+}
+
+#startButton:hover,
+#galleryButton:hover,
+#aboutButton:hover{
+ transform:scale(1.05);
+ background:#FFD700;
+ color:black;
+ box-shadow:0 0 20px #FFD700;
+}
+
+#textbox{
+ width:95%;
+ max-width:1300px;
+ margin-bottom:20px;
+ background:rgba(0,0,0,.68);
+ border-radius:12px;
+ padding:20px;
+ display:flex;
+ gap:20px;
+}
+
+#characterArea{
+ position:absolute;
+ left:3%;
+ bottom:0;
+ width:40%;
+ height:85vh;
+ display:flex;
+ justify-content:center;
+ align-items:flex-end;
+ pointer-events:none;
+ z-index:5;
+}
+
+#character{
+ display:block;
+ width:auto;
+ height:100%;
+ max-width:100%;
+ object-fit:contain;
+ object-position:center bottom;
+ transition:opacity .35s;
+}
+
+#messageArea{
+ flex:1;
+ min-width:0;
+ color:white;
+}
+
+#speaker{
+ font-size:28px;
+ color:#FFD700;
+ margin-bottom:15px;
+}
+
+#text{
+ min-height:80px;
+ max-height:50vh;
+ overflow-y:auto;
+ font-size:30px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+#choices{
+ margin-top:15px;
+}
+
+.choiceBtn{
+ width:100%;
+ padding:24px;
+ margin-bottom:5px;
+ font-size:24px;
+ cursor:pointer;
+}
+
+#controls{
+ text-align:right;
+}
+
+#nextBtn{
+ padding:22px 36px;
+ font-size:24px;
+ cursor:pointer;
+}
+
+button:focus-visible{
+ outline:4px solid #FFD700;
+ outline-offset:3px;
+}
+
+/* 背景と立ち絵の重なり順 */
+#background{
+ position:relative;
+ min-height:100vh;
+}
+
+#textbox{
+ position:relative;
+ z-index:10;
+}
+
+/* 立ち絵を会話欄の背後に配置 */
+#characterArea{
+ z-index:5;
+}
+
+/* =====================================
+ スマートフォン・タブレット対応
+===================================== */
+
+@media screen and (max-width:1200px){
+
+ body{
+  overflow-x:hidden;
+ }
+
+ /* 背景を画面いっぱいに表示 */
+ #background{
+  position:relative;
+  width:100%;
+  height:100dvh;
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  overflow:hidden;
+ }
+
+ /* 立ち絵 */
+ #characterArea{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:70%;
+  height:75dvh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  z-index:5;
+  pointer-events:none;
+ }
+
+ #character{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:none;
+  object-fit:contain;
+  object-position:center bottom;
+ }
+
+ /* 会話欄を画面下部に配置 */
+ #textbox{
+  position:absolute;
+  left:1%;
+  bottom:10px;
+  width:98%;
+  max-width:none;
+  max-height:48dvh;
+  margin:0;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:stretch;
+  overflow-y:auto;
+  z-index:10;
+ }
+
+ #messageArea{
+  width:100%;
+  min-width:0;
+ }
+
+ #speaker{
+  font-size:clamp(24px,5vw,40px);
+  margin-bottom:10px;
+ }
+
+ #text{
+  min-height:0;
+  max-height:none;
+  font-size:clamp(22px,4.5vw,36px);
+  line-height:1.6;
+ }
+
+ .choiceBtn{
+  font-size:clamp(20px,4vw,32px);
+  padding:15px;
+  margin-bottom:10px;
+ }
+
+ #nextBtn{
+  font-size:clamp(20px,4vw,32px);
+  padding:15px 25px;
+ }
+
+ #titleScreen h1{
+  font-size:clamp(40px,8vw,84px);
+ }
+
+ #titleScreen h2{
+  font-size:clamp(22px,4vw,42px);
+ }
+
+ #startButton,
+ #galleryButton,
+ #aboutButton{
+  font-size:clamp(21px,4vw,38px);
+  padding:20px;
+  width:90%;
+  max-width:500px;
+ }
+
+}
+
+/* =====================================
+ 小型スマートフォン対応
+===================================== */
+
+@media screen and (max-width:480px){
+
+ #characterArea{
+  width:80%;
+  height:70dvh;
+ }
+
+ #textbox{
+  bottom:8px;
+  max-height:48dvh;
+  padding:12px;
+ }
+
+ #speaker{
+  font-size:26px;
+ }
+
+ #text{
+  font-size:23px;
+ }
+
+ #nextBtn{
+  font-size:22px;
+  padding:12px 20px;
+ }
+
+}
+
+/* 選択肢のスマホ表示を改善 */
+@media screen and (max-width:1200px){
+
+ #textbox{
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+ }
+
+ .choiceBtn{
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+  text-align:left;
+ }
+
+}
+
+/* =====================================
+ 章選択ボタン
+===================================== */
+
+#chapterButton{
+ padding:14px 24px;
+ font-size:24px;
+ cursor:pointer;
+ transition:.3s;
+ margin-top:8px;
+ max-width:100%;
+ position:relative;
+ top:0;
+}
+
+#chapterButton:hover{
+ transform:scale(1.05);
+ background:#FFD700;
+ color:black;
+ box-shadow:0 0 20px #FFD700;
+}
+
+@media screen and (max-width:1200px){
+
+ #chapterButton{
+  font-size:clamp(21px,4vw,38px);
+  padding:20px;
+  width:90%;
+  max-width:500px;
+ }
+
+}
+
+/* 章選択画面 */
+#chapterSelect{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.88);
+ color:white;
+ z-index:10000;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ overflow-y:auto;
+ padding:30px 15px;
+}
+
+#chapterSelect h2{
+ color:#FFD700;
+ font-size:clamp(28px,5vw,42px);
+}
+
+.chapterBtn{
+ display:block;
+ width:100%;
+ max-width:550px;
+ margin:8px 0;
+ padding:18px;
+ font-size:clamp(20px,4vw,28px);
+ cursor:pointer;
+ border-radius:8px;
+}
+
+.chapterBtn:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+
+/* =====================================
+ 設定ボタン
+===================================== */
+
+#settingsButton{
+ position:fixed;
+ top:15px;
+ right:15px;
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ border:3px solid #0b1b54;
+ background:linear-gradient(
+  145deg,
+  #07134c,
+  #1455a4,
+  #55baff
+ );
+ color:white;
+ font-size:38px;
+ cursor:pointer;
+ z-index:9000;
+ box-shadow:
+  0 4px 0 #07143c,
+  0 6px 15px rgba(0,0,0,.5);
+ transition:transform .2s;
+}
+
+#settingsButton:hover{
+ transform:rotate(45deg);
+}
+
+/* =====================================
+ 設定メニュー
+===================================== */
+
+#settingsMenu{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.75);
+ z-index:9500;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+#settingsPanel{
+ width:90%;
+ max-width:450px;
+ background:linear-gradient(
+  160deg,
+  #182b58,
+  #090f25
+ );
+ border:3px solid #FFD700;
+ border-radius:16px;
+ padding:30px 20px;
+ text-align:center;
+ color:white;
+ box-shadow:0 0 30px rgba(0,0,0,.7);
+}
+
+#settingsPanel h2{
+ color:#FFD700;
+ font-size:32px;
+ margin:0 0 25px;
+}
+
+#returnTitleBtn,
+#closeSettingsBtn{
+ display:block;
+ width:100%;
+ padding:18px;
+ margin-top:12px;
+ font-size:22px;
+ border-radius:8px;
+ cursor:pointer;
+}
+
+#returnTitleBtn{
+ background:#FFD700;
+ color:#111;
+ border:none;
+}
+
+#closeSettingsBtn{
+ background:#263b66;
+ color:white;
+ border:1px solid #8ca9e6;
+}
+
+/* スマホ対応 */
+@media screen and (max-width:480px){
+
+ #settingsButton{
+  top:10px;
+  right:10px;
+  width:50px;
+  height:50px;
+  font-size:30px;
+ }
+
+ #settingsPanel{
+  padding:25px 15px;
+ }
+
+ #settingsPanel h2{
+  font-size:27px;
+ }
+
+ #returnTitleBtn,
+ #closeSettingsBtn{
+  font-size:20px;
+  padding:16px;
+ }
+
+}
+
+/* =====================================
+ 最終質問 特別演出
+===================================== */
+
+#finalOverlay{
+ position:fixed;
+ inset:0;
+ z-index:11000;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:rgba(0,0,0,.92);
+ color:white;
+ text-align:center;
+ padding:25px;
+ cursor:pointer;
+}
+
+#finalMessage{
+ width:100%;
+ max-width:900px;
+ max-height:80dvh;
+ overflow-y:auto;
+ font-size:clamp(27px,5vw,52px);
+ line-height:1.9;
+ white-space:pre-wrap;
+ opacity:0;
+ transition:opacity 1.2s ease;
+}
+
+#finalHint{
+ position:absolute;
+ bottom:8%;
+ left:0;
+ width:100%;
+ font-size:clamp(16px,3vw,24px);
+ color:#ccc;
+ opacity:0;
+ transition:opacity .5s;
+}
+
+#finalOverlay:focus-visible{
+ outline:4px solid #FFD700;
+ outline-offset:-6px;
+}
+
+@media(prefers-reduced-motion:reduce){
+ #finalMessage,
+ #finalHint{
+  transition-duration:0.01ms;
+ }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- タイトル画面 -->
+
+<div id="titleScreen">
+
+
+<button id="startButton" type="button">
+▶ はじめから
+</button>
+
+<button id="chapterButton" type="button" style="display:none;">
+▶ 章を選んで遊ぶ
+</button>
+
+<button id="galleryButton" type="button">
+▶ END図鑑
+</button>
+
+<button id="aboutButton" type="button">
+▶ 作品について
+</button>
+
+</div>
+
+<!-- 章選択画面 -->
+<div id="chapterSelect" style="display:none;">
+
+<h2>章を選んで遊ぶ</h2>
+
+<div id="chapterList" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
+
+<button id="chapterBackBtn" class="chapterBtn" type="button">
+▶ タイトルへ戻る
+</button>
+
+</div>
+
+<!-- 設定ボタン -->
+<button id="settingsButton" type="button"
+ aria-label="設定を開く"
+ style="display:none;">
+ ⚙
+</button>
+
+<!-- 設定メニュー -->
+<div id="settingsMenu" style="display:none;">
+
+ <div id="settingsPanel">
+
+  <h2>⚙ 設定</h2>
+
+  <button id="returnTitleBtn" type="button">
+   ▶ タイトルに戻る
+  </button>
+
+  <button id="closeSettingsBtn" type="button">
+   ✕ ゲームに戻る
+  </button>
+
+ </div>
+
+</div>
+
+<!-- 最終質問 特別演出 -->
+<div
+ id="finalOverlay"
+ role="button"
+ tabindex="0"
+ aria-label="タップして最終質問を進める"
+>
+ <div id="finalMessage"></div>
+
+ <div id="finalHint">
+ 画面をタップして次へ ▶
+ </div>
+</div>
+
+<!-- ゲーム画面 -->
+<div id="background">
+
+<!-- 背景の手前に表示する立ち絵 -->
+<div id="characterArea" style="display:none;">
+<img
+ id="character"
+ src="筒井筒男(幼少期).png"
+ alt="登場人物">
+
+</div>
+
+<!-- 会話欄 -->
+<div id="textbox" style="display:none;">
+
+
+<div id="messageArea">
+
+<div id="speaker"></div>
+
+<div id="text" aria-live="polite"></div>
+
+<div id="choices"></div>
+
+<div id="controls">
+
+<button id="nextBtn" type="button">
+▶ 次へ
+</button>
+
+</div>
+
+</div>
+</div>
+</div>
+
+
+<script>
+
+/* =====================================
+ 第1～6章 短縮版シナリオ
+===================================== */
+
+const story = [
+
+/* =====================================
+ 第1章 子ども時代
+===================================== */
+
+{
+ id:"ch1_01",
+ speaker:"章題",
+ text:"第1章 子ども時代",
+ bg:"well.png",
+ portrait:null
+},
+
+{
+ id:"ch1_02",
+ speaker:"語り",
+ text:"平安時代、田舎の屋敷に住む少年がいた。",
+ portrait:"boy"
+},
+
+{
+ id:"ch1_03",
+ speaker:"語り",
+ text:"女が話しかけてきた。",
+ portrait:"girl"
+},
+
+{
+ id:"ch1_04",
+ speaker:"女",
+ text:"私また身長伸びたんだ！いまはあんたより大きいよ！",
+ portrait:"girl"
+},
+
+{
+ id:"ch1_05",
+ speaker:"男",
+ text:"なんだと！？",
+ portrait:"boy"
+},
+
+{
+ id:"ch1_choice",
+ choice:true,
+ portrait:"girl",
+ prompt:"選択①\n女が背くらべをしようと言った。\nどうする？",
+ choices:[
+  {
+   text:"喜んで応じる",
+   next:"ch1_yes"
+  },
+  {
+   text:"面倒だから断る",
+   next:"ch1_no"
+  }
+ ]
+},
+
+{
+ id:"ch1_yes",
+ speaker:"男",
+ text:"クソ‼負けちまった‼",
+ portrait:"boy",
+ next:"ch1_common"
+},
+
+{
+ id:"ch1_no",
+ speaker:"女",
+ text:"えー。付き合い悪いなあ……。",
+ portrait:"girl"
+},
+
+{
+ id:"ch1_distance",
+ speaker:"語り",
+ text:"幼なじみとの距離が少し遠くなった。",
+ portrait:null,
+ next:"ch1_common"
+},
+
+{
+ id:"ch1_common",
+ speaker:"男",
+ text:"コイツにはよく身長を馬鹿にされるので、いつも背比べをして遊んでいた。",
+ portrait:"boy",
+ next:"ch2_01"
+},
+
+
+/* =====================================
+ 第2章 成人
+===================================== */
+
+{
+ id:"ch2_01",
+ speaker:"章題",
+ text:"第2章 成人",
+ bg:"adult.png",
+ portrait:null
+},
+
+{
+ id:"ch2_02",
+ speaker:"男",
+ text:"俺もいよいよ成人だ！",
+ portrait:"man"
+},
+
+{
+ id:"ch2_03",
+ speaker:"平安豆知識",
+ text:"成人すると「初冠（ういこうぶり）」といって冠や烏帽子をかぶる儀式をした。",
+ portrait:null
+},
+
+{
+ id:"ch2_04",
+ speaker:"父",
+ text:"成人おめでとう！いい縁談が来てるぞ。\n身分の高い女性だから我が家は安泰だな",
+ portrait:null
+},
+
+{
+ id:"ch2_05",
+ speaker:"男",
+ text:"けけけ……結婚！？\n（親の縁談を断ることは親不孝になる。絶対NGだ。\nでも幼馴染も綺麗に成長していたな……）",
+ portrait:"man"
+},
+
+{
+ id:"ch2_choice",
+ choice:true,
+ portrait:"man",
+ prompt:"選択②\n誰と結婚しよう……。",
+ choices:[
+  {
+   text:"幼なじみ",
+   next:"ch2_childhood"
+  },
+  {
+   text:"身分の高い女性",
+   next:"ch2_rich"
+  }
+ ]
+},
+
+{
+ id:"ch2_childhood",
+ speaker:"男",
+ text:"（結婚したら俺は嫁の家で暮らし、お金も嫁の家からもらう。\nアイツは金持ちだし、いいやつだから将来もいい嫁になる。）",
+ portrait:"man",
+ next:"ch2_knowledge"
+},
+
+{
+ id:"ch2_rich",
+ speaker:"男",
+ text:"（金持ちと結婚して玉の輿を……いや、幼馴染も金持ちだし考え直そう。）",
+ portrait:"man",
+ next:"ch2_choice"
+},
+
+{
+ id:"ch2_knowledge",
+ speaker:"平安豆知識",
+ text:"結婚すると夫は嫁の家で暮らします。\n生活費は女の親が払うことが多かったのです。\nなので、嫁の身分は非常に重要でした。",
+ portrait:null
+},
+
+{
+ id:"ch2_06",
+ speaker:"男",
+ text:"……俺、幼馴染と結婚するよ。",
+ portrait:"man"
+},
+
+{
+ id:"ch2_07",
+ speaker:"父",
+ text:"親の言うことを断るのか‼\nそれに最近あの家の両親は具合が悪いらしい。\n親が亡くなればお前が苦しむかもしれない。",
+ portrait:null
+},
+
+{
+ id:"ch2_08",
+ speaker:"男",
+ text:"いや、俺はアイツと結婚したいんだ。",
+ portrait:"man"
+},
+
+{
+ id:"ch2_09",
+ speaker:"父",
+ text:"……そうか。\nお前が決めたんだもんな。応援するよ。",
+ portrait:null
+},
+
+{
+ id:"ch2_10",
+ speaker:"平安豆知識",
+ text:"当時は親の言うことが絶対でした。\nまた、今と違いお見合いや政略結婚も多かったのです。",
+ portrait:null,
+ next:"ch3_01"
+},
+
+
+/* =====================================
+ 第3章 通い婚
+===================================== */
+
+{
+ id:"ch3_01",
+ speaker:"章題",
+ text:"第3章 通い婚",
+ bg:"letter.png",
+ portrait:null
+},
+
+{
+ id:"ch3_02",
+ speaker:"男",
+ text:"成人すると幼馴染とは会わなくなったな……。\nそうだ‼ラブレターとしてこっそり和歌を送ろう！",
+ portrait:"man"
+},
+
+{
+ id:"ch3_03",
+ speaker:"語り",
+ text:"――数週間後――",
+ portrait:null
+},
+
+{
+ id:"ch3_04",
+ speaker:"男",
+ text:"いい歌をいくつか作ったが、どれにしよう。",
+ portrait:"man"
+},
+
+{
+ id:"ch3_choice",
+ choice:true,
+ portrait:"man",
+ prompt:"選択③\nどの和歌にする？",
+ choices:[
+  {
+   text:"♪春日野の若紫のすり衣しのぶの乱れ限り知られず。",
+   next:"ch3_bad_01"
+  },
+  {
+   text:"♪風吹けば沖つ白波たつた山夜半にや君がひとり越ゆらむ",
+   next:"ch3_bad_01"
+  },
+  {
+   text:"♪筒井筒井筒にかけしまろがたけ過ぎにけらしな妹見ざるまに。",
+   next:"ch3_correct"
+  }
+ ]
+},
+
+/* BAD END */
+
+{
+ id:"ch3_bad_01",
+ speaker:"語り",
+ text:"あれから半年が経った。まだ返事がこない。",
+ portrait:null
+},
+
+{
+ id:"ch3_bad_02",
+ speaker:"男",
+ text:"フラれたのか。",
+ portrait:"man"
+},
+
+{
+ id:"ch3_bad_03",
+ speaker:"男",
+ text:"10年後、俺は身分の高い妻と暮らしている。",
+ bg:"marriage.png",
+ portrait:"man"
+},
+
+{
+ id:"ch3_bad_04",
+ speaker:"男",
+ text:"幼馴染は親が亡くなり、どこかで野垂れ死んだと聞いた。\n俺には関係ない話だ。だが本当にこれでよかったのだろうか……。",
+ portrait:"man"
+},
+
+{
+ id:"ch3_bad_end",
+ speaker:"結末",
+ text:"BAD END",
+ portrait:null,
+ ending:"すれ違う想い",
+ finish:true
+},
+
+/* 正しい和歌 */
+
+{
+ id:"ch3_correct",
+ speaker:"男",
+ text:"『井筒にかけた背丈も井筒を越えた、君を見ぬ間に』\nというこの歌なら気に入ってくれるはず！高級な紙に香りもつけたし、何度も書き直したんだ！",
+ bg:"letter.png",
+ portrait:"man"
+},
+
+{
+ id:"ch3_05",
+ speaker:"語り",
+ text:"数時間後、いい香りのする返歌が届いた。",
+ portrait:null
+},
+
+{
+ id:"ch3_06",
+ speaker:"女",
+ text:"くらべこし\n振り分け髪も\n肩すぎぬ\n君ならずして\nたれがあぐべき",
+ portrait:"wife"
+},
+
+{
+ id:"ch3_07",
+ speaker:"男",
+ text:"『比べあったおかっぱ髪も肩を過ぎた。結わせるなら君しかいない』という意味だ！",
+ portrait:"man"
+},
+
+{
+ id:"ch3_08",
+ speaker:"平安豆知識",
+ text:"「髪上げ」とは結婚の年になった女性が髪を結い上げる儀式で、多くは夫の手で結い上げてもらいました。",
+ portrait:null
+},
+
+{
+ id:"ch3_09",
+ speaker:"男",
+ text:"結婚してほしいってことか？",
+ portrait:"man"
+},
+
+{
+ id:"ch3_10",
+ speaker:"男",
+ text:"よっしゃぁぁぁああ！！！",
+ portrait:"man"
+},
+
+{
+ id:"ch3_11",
+ speaker:"語り",
+ text:"その日から夜中に彼女の家へ通い、俺たちは3日目にめでたく結婚した。",
+ bg:"marriage.png",
+ portrait:"wife"
+},
+
+{
+ id:"ch3_12",
+ speaker:"平安豆知識",
+ text:"和歌のうまさは男性の教養を示します。\nまた、夜中に3日続けて通い、3日目に世間に公表することで結婚が成立しました。",
+ portrait:null,
+ next:"ch4_01"
+},
+
+
+/* =====================================
+ 第4章 没落
+===================================== */
+
+{
+ id:"ch4_01",
+ speaker:"章題",
+ text:"第4章 没落",
+ bg:"marriage.png",
+ portrait:null
+},
+
+{
+ id:"ch4_02",
+ speaker:"語り",
+ text:"数年後。",
+ portrait:null
+},
+
+{
+ id:"ch4_03",
+ speaker:"男",
+ text:"今日も妻の家でのんびりだな。本当に結婚できてよかった。",
+ portrait:"man"
+},
+
+{
+ id:"ch4_04",
+ speaker:"妻",
+ text:"おかえりなさい。",
+ portrait:"wife"
+},
+
+{
+ id:"ch4_05",
+ speaker:"語り",
+ text:"しかし幸せは長く続かなかった。",
+ portrait:null
+},
+
+{
+ id:"ch4_06",
+ speaker:"語り",
+ text:"ある日。",
+ bg:"poor.png",
+ portrait:null
+},
+
+{
+ id:"ch4_07",
+ speaker:"妻",
+ text:"父と母が亡くなりました。",
+ portrait:"wife"
+},
+
+{
+ id:"ch4_08",
+ speaker:"語り",
+ text:"数か月後、妻の家は貧しくなり、使用人も減り、食事も質素になった。",
+ portrait:null
+},
+
+{
+ id:"ch4_09",
+ speaker:"語り",
+ text:"仕事に行くと周りの貴族から「貧乏」「汚い着物」と噂される。",
+ portrait:null
+},
+
+{
+ id:"ch4_10",
+ speaker:"平安豆知識",
+ text:"男性は女性の家に通って生活することが多かったため、\n妻の両親が亡くなり実家の財力が落ちることは死活問題でした。",
+ portrait:null
+},
+
+{
+ id:"ch4_11",
+ speaker:"男",
+ text:"この先どうなるんだろう……。",
+ portrait:"man"
+},
+
+{
+ id:"ch4_12",
+ speaker:"語り",
+ text:"そんなある日、友人が話しかけてきた。",
+ portrait:null
+},
+
+{
+ id:"ch4_13",
+ speaker:"友人",
+ text:"高安にすごい女性がいるらしい。家柄も財産もある。会ってみたらどうだ？",
+ portrait:null
+},
+
+{
+ id:"ch4_choice",
+ choice:true,
+ portrait:"man",
+ prompt:"選択④\n気になるな……どうしよう。",
+ choices:[
+  {
+   text:"行く",
+   next:"ch5_01"
+  },
+  {
+   text:"行かない",
+   next:"ch4_no"
+  }
+ ]
+},
+
+{
+ id:"ch4_no",
+ speaker:"男",
+ text:"いや、俺は妻と一緒になると決めたんだ。こんな時だからこそ支えなきゃな。",
+ portrait:"man"
+},
+
+{
+ id:"ch4_happy",
+ speaker:"結末",
+ text:"そうして二人は末永く暮らしましたとさ。めでたしめでたし。",
+ bg:"marriage.png",
+ portrait:"wife",
+ ending:"変わらぬ幸せ",
+ finish:true
+},
+
+
+/* =====================================
+ 第5章 妻の気持ち
+===================================== */
+
+{
+ id:"ch5_01",
+ speaker:"章題",
+ text:"第5章 妻の気持ち",
+ bg:"takayasu.png",
+ portrait:null
+},
+
+{
+ id:"ch5_02",
+ speaker:"語り",
+ text:"高安の女と出会い一か月。",
+ portrait:null
+},
+
+{
+ id:"ch5_03",
+ speaker:"語り",
+ text:"彼女は美人で金持ち、食事も着物も立派で仕事も楽になった。",
+ portrait:null
+},
+
+{
+ id:"ch5_04",
+ speaker:"男",
+ text:"やっぱり生活って大事だよな。これでよかったんだ。",
+ portrait:"man"
+},
+
+{
+ id:"ch5_05",
+ speaker:"語り",
+ text:"しかし一つ不思議なことがあった。",
+ portrait:null
+},
+
+{
+ id:"ch5_06",
+ speaker:"語り",
+ text:"妻は恨み言も言わず、泣きも怒りもせず、",
+ bg:"poor.png",
+ portrait:"wife"
+},
+
+{
+ id:"ch5_07",
+ speaker:"妻",
+ text:"いってらっしゃい",
+ portrait:"wife"
+},
+
+{
+ id:"ch5_08",
+ speaker:"語り",
+ text:"と笑顔で送り出すのだ。",
+ portrait:"wife"
+},
+
+{
+ id:"ch5_09",
+ speaker:"男",
+ text:"おかしいな……。別の女のところへ通っているのに。もしかして……、\n妻にも好きな男がいるのか？",
+ portrait:"man"
+},
+
+{
+ id:"ch5_10",
+ speaker:"男",
+ text:"今日、隠れて様子を見て、男が出てきたら問い詰めてやる……。",
+ portrait:"man",
+ next:"ch6_01"
+},
+
+
+/* =====================================
+ 第6章 愛
+===================================== */
+
+{
+ id:"ch6_01",
+ speaker:"章題",
+ text:"第6章 愛",
+ bg:"garden.png",
+ portrait:null
+},
+
+{
+ id:"ch6_02",
+ speaker:"語り",
+ text:"その夜、男は「高安へ行く」と告げて家を出て、こっそり妻の家の庭へ戻った。",
+ portrait:null
+},
+
+{
+ id:"ch6_03",
+ speaker:"男",
+ text:"この前栽（せんざい）の陰なら見つからないだろう。",
+ portrait:"man"
+},
+
+{
+ id:"ch6_04",
+ speaker:"平安豆知識",
+ text:"前栽とは、屋敷の庭に作られた草木や花のある庭園のことです。",
+ portrait:null
+},
+
+{
+ id:"ch6_05",
+ speaker:"語り",
+ text:"しばらくすると妻が出てきた。",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_06",
+ speaker:"語り",
+ text:"いつも以上に念入りに化粧をし、美しい着物を着て髪も整えている。",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_07",
+ speaker:"男",
+ text:"やっぱり浮気してやがったんだ！あの野郎‼",
+ portrait:"man"
+},
+
+{
+ id:"ch6_08",
+ speaker:"語り",
+ text:"飛び出しかけたその時、",
+ portrait:"man"
+},
+
+{
+ id:"ch6_09",
+ speaker:"語り",
+ text:"妻は縁側に座り、遠くを眺めながら小さな声で和歌を詠んだ。",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_10",
+ speaker:"妻",
+ text:"風吹けば\n沖つ白波\nたつた山\n夜半にや君が\nひとり越ゆらむ",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_11",
+ speaker:"男",
+ text:"これは……。",
+ portrait:"man"
+},
+
+{
+ id:"ch6_12",
+ speaker:"語り",
+ text:"歌の意味は「風が吹くと沖に白波が立つ。あなたは今ごろ、高安へ向かう竜田山を一人で無事に越えているだろうか」というものだった。",
+ portrait:null
+},
+
+{
+ id:"ch6_13",
+ speaker:"男",
+ text:"俺のことを……心配しているのか？",
+ portrait:"man"
+},
+
+/* 思い出の場面 */
+
+{
+ id:"ch6_14",
+ speaker:"語り",
+ text:"井戸で背くらべをしたこと、",
+ bg:"well.png",
+ portrait:"girl"
+},
+
+{
+ id:"ch6_15",
+ speaker:"語り",
+ text:"和歌を送りあったこと、",
+ bg:"letter.png",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_16",
+ speaker:"語り",
+ text:"3日通って結婚したこと、",
+ bg:"marriage.png",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_17",
+ speaker:"語り",
+ text:"貧しくなっても笑顔で迎えてくれたことを思い出した。",
+ bg:"poor.png",
+ portrait:"wife"
+},
+
+/* 男の後悔 */
+
+{
+ id:"ch6_18",
+ speaker:"男",
+ text:"……クソ。",
+ bg:"garden.png",
+ portrait:"man"
+},
+
+{
+ id:"ch6_19",
+ speaker:"男",
+ text:"俺は何をしていたんだ……。",
+ portrait:"man"
+},
+
+{
+ id:"ch6_20",
+ speaker:"男",
+ text:"妻はずっと俺のことを想ってくれていたのに。",
+ portrait:"man"
+},
+
+{
+ id:"ch6_21",
+ speaker:"語り",
+ text:"大粒の涙がこぼれた。",
+ portrait:null
+},
+
+{
+ id:"ch6_22",
+ speaker:"男",
+ text:"妻は怒りも嫉妬も悲しさも押し殺し、ただ俺の幸せを願ってくれていたのだ。",
+ portrait:"man"
+},
+
+{
+ id:"ch6_23",
+ speaker:"男",
+ text:"こんなに大切な人は他にいない。",
+ portrait:"man"
+},
+
+{
+ id:"ch6_24",
+ speaker:"語り",
+ text:"その夜から男は高安へ通うのをやめ、再び妻だけを大切にするようになったとさ。",
+ portrait:"wife"
+},
+
+{
+ id:"ch6_true",
+ speaker:"結末",
+ text:"TRUE END",
+ portrait:null,
+ ending:"妻の大切さ"
+},
+
+{
+ id:"ch6_knowledge",
+ speaker:"平安豆知識",
+ text:"妻の化粧には、いつ夫が戻ってもいいように美しくありたいという一途な思いや、常に身を整える品格を示す意味があるとされています。",
+ portrait:null
+},
+
+/* =====================================
+ 最終質問
+ 専用フェード画面で表示
+===================================== */
+
+{
+ id:"final_01",
+ speaker:"最終質問",
+ text:"男は妻の思いやりに触れ、その大切さに気付きました。",
+ portrait:null
+},
+
+{
+ id:"final_02",
+ speaker:"最終質問",
+ text:"あなたにも、男と同じように『当たり前すぎて大切さを忘れていた存在』はありませんか？",
+ portrait:null
+},
+
+{
+ id:"final_03",
+ speaker:"最終質問",
+ text:"その大切さに気付いた経験を作文で紹介してみましょう。",
+ portrait:null,
+ finish:true
+}
+
+];
+
+
+/* =====================================
+   キャラクター画像
+===================================== */
+
+const portraits = {
+
+ boy:"筒井筒男(幼少期).png",
+
+ girl:"筒井筒女(幼少期).png",
+
+ man:"筒井筒男.png",
+
+ wife:"筒井筒女.png"
+
+};
+
+
+/* =====================================
+   ゲーム基本設定
+===================================== */
+
+const indexById = new Map(
+ story.map((line,i)=>[line.id,i])
+);
+
+const speaker =
+ document.getElementById("speaker");
+
+const text =
+ document.getElementById("text");
+
+const choices =
+ document.getElementById("choices");
+
+const nextBtn =
+ document.getElementById("nextBtn");
+
+const character =
+ document.getElementById("character");
+
+const background =
+ document.getElementById("background");
+
+const textbox =
+ document.getElementById("textbox");
+
+const titleScreen =
+ document.getElementById("titleScreen");
+
+
+/* =====================================
+   END図鑑
+===================================== */
+
+const endingList = [
+ "すれ違う想い",
+ "変わらぬ幸せ",
+ "妻の大切さ"
+];
+
+let endingsSeen = [];
+
+try{
+
+ const saved = JSON.parse(
+  localStorage.getItem(
+   "tsutsuizutsu_endingsSeen"
+  ) || "[]"
+ );
+
+ if(Array.isArray(saved)){
+  endingsSeen = saved.filter(
+   x=>endingList.includes(x)
+  );
+ }
+
+}catch(e){}
+
+/* =====================================
+ エンディング保存
+===================================== */
+
+function saveEnding(name){
+
+ if(!endingList.includes(name)){
+  return;
+ }
+
+ if(endingsSeen.includes(name)){
+  return;
+ }
+
+ const updated = [...endingsSeen,name];
+
+ try{
+
+  localStorage.setItem(
+   "tsutsuizutsu_endingsSeen",
+   JSON.stringify(updated)
+  );
+
+  endingsSeen = updated;
+
+ }catch(e){
+
+  console.warn(
+   "END記録を保存できませんでした",
+   e
+  );
+
+  // 保存できない場合も現在の画面では表示
+  endingsSeen = updated;
+
+ }
+
+}
+
+/* =====================================
+ 章解放システム
+===================================== */
+
+const chapters = [
+ {id:"ch1_01",name:"第1章 子ども時代"},
+ {id:"ch2_01",name:"第2章 成人"},
+ {id:"ch3_01",name:"第3章 通い婚"},
+ {id:"ch4_01",name:"第4章 没落"},
+ {id:"ch5_01",name:"第5章 妻の気持ち"},
+ {id:"ch6_01",name:"第6章 愛"}
+];
+
+const chapterSelect =
+ document.getElementById("chapterSelect");
+
+const chapterList =
+ document.getElementById("chapterList");
+
+const chapterButton =
+ document.getElementById("chapterButton");
+
+const chapterStorageKey =
+ "tsutsuizutsu_unlockedChapters";
+
+let unlockedChapters = 1;
+
+try{
+ const saved = Number(
+  localStorage.getItem(chapterStorageKey)
+ );
+
+ if(Number.isInteger(saved) && saved >= 1){
+  unlockedChapters = Math.min(saved,chapters.length);
+ }
+}catch(e){}
+
+function unlockChapter(id){
+
+ const chapterIndex =
+  chapters.findIndex(ch=>ch.id===id);
+
+ if(chapterIndex===-1)return;
+
+ const newCount = chapterIndex+1;
+
+ if(newCount>unlockedChapters){
+
+  unlockedChapters = newCount;
+
+  try{
+   localStorage.setItem(
+    chapterStorageKey,
+    String(unlockedChapters)
+   );
+  }catch(e){
+   console.warn("章の保存に失敗しました",e);
+  }
+
+ }
+
+ updateChapterButton();
+
+}
+
+function updateChapterButton(){
+
+ chapterButton.style.display =
+  unlockedChapters>=2
+  ? "block"
+  : "none";
+
+}
+
+function openChapterSelect(){
+
+ titleScreen.style.display = "none";
+
+ chapterSelect.style.display = "flex";
+
+ chapterList.replaceChildren();
+
+ chapters.forEach((chapter,i)=>{
+
+  const btn =
+   document.createElement("button");
+
+  btn.type = "button";
+  btn.className = "chapterBtn";
+
+  const unlocked = i<unlockedChapters;
+
+  btn.textContent =
+   unlocked
+   ? "▶ " + chapter.name
+   : "🔒 " + chapter.name;
+
+  btn.disabled = !unlocked;
+
+  if(unlocked){
+
+   btn.addEventListener("click",()=>{
+
+    chapterSelect.style.display = "none";
+
+    titleScreen.style.display = "none";
+
+    textbox.style.display = "flex";
+
+    jump(chapter.id);
+
+   });
+
+  }
+
+  chapterList.appendChild(btn);
+
+ });
+
+}
+
+chapterButton.addEventListener(
+ "click",
+ openChapterSelect
+);
+
+document.getElementById("chapterBackBtn")
+.addEventListener("click",()=>{
+
+ chapterSelect.style.display = "none";
+
+ showTitle();
+
+});
+
+updateChapterButton();
+
+/* =====================================
+   文字送り
+===================================== */
+
+let current = 0;
+
+let typing = false;
+
+let fullMessage = "";
+
+let typingTimer = null;
+
+function typeText(message){
+
+ clearInterval(typingTimer);
+ typingTimer = null;
+
+ fullMessage = String(message ?? "");
+
+ text.textContent = "";
+
+ if(fullMessage.length === 0){
+  typing = false;
+  return;
+ }
+
+ typing = true;
+
+ let i = 0;
+
+ typingTimer = setInterval(()=>{
+
+  text.textContent += fullMessage.charAt(i);
+
+  i++;
+
+  if(i >= fullMessage.length){
+
+   clearInterval(typingTimer);
+
+   typingTimer = null;
+
+   typing = false;
+
+  }
+
+ },30);
+
+}
+
+/* =====================================
+   立ち絵切り替え
+===================================== */
+
+function setPortrait(key){
+
+ const characterArea =
+ document.getElementById("characterArea");
+
+ if(!key || !portraits[key]){
+  characterArea.style.display = "none";
+  character.style.display = "none";
+  return;
+ }
+
+ characterArea.style.display = "flex";
+ character.style.display = "block";
+
+ character.src = portraits[key];
+
+ character.alt =
+ key==="girl" ? "幼少期の女" :
+ key==="boy" ? "幼少期の男" :
+ key==="wife" ? "妻" : "男";
+
+}
+
+
+/* =====================================
+   セリフ表示
+===================================== */
+
+function showLine(){
+
+settingsButton.style.display = "block";
+
+ clearInterval(typingTimer);
+ typingTimer = null;
+ typing = false;
+
+ const line = story[current];
+
+ if(!line)return;
+
+ // 新しい章に到達したら解放
+ unlockChapter(line.id);
+
+choices.replaceChildren();
+
+textbox.scrollTop = 0;
+text.scrollTop = 0;
+
+nextBtn.style.display = "inline-block";
+
+ if(line.bg){
+
+  background.style.backgroundImage =
+   `url("${line.bg}")`;
+
+ }
+
+setPortrait(
+ line.portrait===undefined
+ ? null
+ : line.portrait
+);
+
+if(line.ending){
+ saveEnding(line.ending);
+}
+
+ if(line.choice){
+
+  speaker.textContent = "選択";
+
+  text.textContent = line.prompt;
+
+  nextBtn.style.display = "none";
+
+  line.choices.forEach(item=>{
+
+   addButton(
+    item.text,
+    ()=>jump(item.next)
+   );
+
+  });
+
+  return;
+
+ }
+
+ speaker.textContent = line.speaker;
+
+ typeText(line.text);
+
+if(line.finish){
+
+ nextBtn.style.display = "none";
+
+ if(line.id === "ch3_bad_end"){
+
+  addButton(
+   "和歌の選択からやり直す",
+   ()=>jump("ch3_choice")
+  );
+
+ }
+
+ if(line.id === "ch4_happy"){
+
+  addButton(
+   "高安の選択からやり直す",
+   ()=>jump("ch4_choice")
+  );
+
+ }
+
+ addButton(
+  "タイトルへ戻る",
+  showTitle
+ );
+
+}
+
+}
+
+
+/* =====================================
+   シーン移動
+===================================== */
+
+function jump(id){
+
+ if(id === "final_01"){
+
+  showFinalQuestion();
+
+  return;
+
+ }
+
+ if(!indexById.has(id)){
+
+  console.error(
+   "不明なシーン:",
+ id
+  );
+
+  return;
+
+ }
+
+ current = indexById.get(id);
+
+ showLine();
+
+}
+
+
+/* =====================================
+   ボタン生成
+===================================== */
+
+function addButton(label,handler){
+
+ const btn =
+  document.createElement("button");
+
+ btn.type = "button";
+
+ btn.className = "choiceBtn";
+
+ btn.textContent = label;
+
+ btn.addEventListener(
+  "click",
+  handler
+ );
+
+ choices.appendChild(btn);
+
+}
+
+
+/* =====================================
+   次へボタン
+===================================== */
+
+nextBtn.addEventListener("click",()=>{
+
+ if(typing){
+
+  clearInterval(typingTimer);
+
+  text.textContent = fullMessage;
+
+  typing = false;
+
+  return;
+
+ }
+
+const line = story[current];
+
+if(!line || line.finish || line.choice){
+ return;
+}
+
+if(line.next){
+
+  jump(line.next);
+
+  return;
+
+ }
+
+if(current < story.length-1){
+
+ const nextLine = story[current+1];
+
+ if(nextLine.id === "final_01"){
+
+  showFinalQuestion();
+
+  return;
+
+ }
+
+ current++;
+
+ showLine();
+
+}
+
+});
+
+
+/* =====================================
+   END図鑑・作品紹介
+===================================== */
+
+function openPanel(title,content){
+
+settingsButton.style.display = "none";
+settingsMenu.style.display = "none";
+
+ titleScreen.style.display = "none";
+
+ textbox.style.display = "flex";
+
+ background.style.backgroundImage =
+  'url("title.png")';
+
+ setPortrait(null);
+
+ clearInterval(typingTimer);
+
+ typing = false;
+
+ speaker.textContent = title;
+
+ text.textContent = content;
+
+ choices.replaceChildren();
+
+ nextBtn.style.display = "none";
+
+ addButton(
+  "タイトルへ戻る",
+  showTitle
+ );
+
+}
+
+
+/* =====================================
+   タイトルへ戻る
+===================================== */
+
+function showTitle(){
+
+settingsButton.style.display = "none";
+settingsMenu.style.display = "none";
+
+ clearInterval(typingTimer);
+
+ typing = false;
+
+ textbox.style.display = "none";
+
+ titleScreen.style.display = "flex";
+
+ background.style.backgroundImage =
+  'url("title.png")';
+
+ setPortrait(null);
+
+}
+
+
+/* =====================================
+   ゲーム開始
+===================================== */
+
+document.getElementById("startButton")
+.addEventListener("click",()=>{
+
+ titleScreen.style.display = "none";
+
+ textbox.style.display = "flex";
+
+ current = 0;
+
+ background.style.backgroundImage =
+  'url("well.png")';
+
+ showLine();
+
+});
+
+
+/* =====================================
+   END図鑑表示
+===================================== */
+
+document.getElementById("galleryButton")
+.addEventListener("click",()=>{
+
+ openPanel(
+  "END図鑑",
+
+  `エンディング回収率 ${endingsSeen.length}/3
+
+${endingList.map((name,i)=>
+ endingsSeen.includes(name)
+ ? "⭐ END" + (i+1) + " " + name
+ : "🔒 END" + (i+1) + " ???"
+).join("\n\n")}
+
+すべての結末を見つけてみよう！`
+
+ );
+
+});
+
+
+/* =====================================
+   作品について
+===================================== */
+
+document.getElementById("aboutButton")
+.addEventListener("click",()=>{
+
+ openPanel(
+  "作品について",
+
+  `このゲームは『伊勢物語』「筒井筒」をもとにした選択型教材です。
+
+男の立場になって選択し、
+平安時代の文化や登場人物の心情について考えます。
+
+全6章の物語を通して、
+平安時代の恋愛や結婚の文化を学び、
+登場人物の心情について考えます。
+
+選択によって結末が変化します。
+すべての結末を見つけてみましょう。`
+
+ );
+
+});
+
+/* =====================================
+ 設定メニュー
+===================================== */
+
+const settingsButton =
+ document.getElementById("settingsButton");
+
+const settingsMenu =
+ document.getElementById("settingsMenu");
+
+const returnTitleBtn =
+ document.getElementById("returnTitleBtn");
+
+const closeSettingsBtn =
+ document.getElementById("closeSettingsBtn");
+
+/* 設定メニューを開く */
+settingsButton.addEventListener("click",()=>{
+
+ settingsMenu.style.display = "flex";
+
+});
+
+/* ゲームに戻る */
+closeSettingsBtn.addEventListener("click",()=>{
+
+ settingsMenu.style.display = "none";
+
+});
+
+/* タイトルに戻る */
+returnTitleBtn.addEventListener("click",()=>{
+
+ settingsMenu.style.display = "none";
+
+ showTitle();
+
+});
+
+/* メニューの外側を押して閉じる */
+settingsMenu.addEventListener("click",(e)=>{
+
+ if(e.target === settingsMenu){
+  settingsMenu.style.display = "none";
+ }
+
+});
+
+/* =====================================
+ 最終質問 特別演出
+===================================== */
+
+const finalOverlay =
+ document.getElementById("finalOverlay");
+
+const finalMessage =
+ document.getElementById("finalMessage");
+
+const finalHint =
+ document.getElementById("finalHint");
+
+const finalMessages = [
+
+ "最終質問",
+
+ "男は妻の思いやりに触れ、\nその大切さに気付きました。",
+
+ "あなたにも、男と同じように\n『当たり前すぎて大切さを忘れていた存在』\nはありませんか？",
+
+ "その大切さに気付いた経験を\n作文で紹介してみましょう。"
+
+];
+let finalIndex = 0;
+
+let finalAnimating = false;
+
+let finalTimer = null;
+
+function showFinalQuestion(){
+
+ clearTimeout(finalTimer);
+
+ clearInterval(typingTimer);
+
+ typing = false;
+
+ textbox.style.display = "none";
+
+ setPortrait(null);
+
+ settingsButton.style.display = "none";
+
+ settingsMenu.style.display = "none";
+
+ finalOverlay.style.display = "flex";
+
+ finalIndex = 0;
+
+ finalAnimating = false;
+
+ showFinalMessage();
+
+}
+
+function showFinalMessage(){
+
+ finalAnimating = true;
+
+ finalMessage.style.opacity = "0";
+
+ finalHint.style.opacity = "0";
+
+ finalMessage.textContent =
+  finalMessages[finalIndex];
+
+ if(finalIndex === 0){
+
+  finalMessage.style.color = "#FFD700";
+
+  finalMessage.style.fontSize =
+   "clamp(45px,9vw,100px)";
+
+ }else{
+
+  finalMessage.style.color = "white";
+
+  finalMessage.style.fontSize = "";
+
+ }
+
+ requestAnimationFrame(()=>{
+
+  requestAnimationFrame(()=>{
+
+   finalMessage.style.opacity = "1";
+
+  });
+
+ });
+
+ finalTimer = setTimeout(()=>{
+
+  finalAnimating = false;
+
+  finalHint.textContent =
+   finalIndex === finalMessages.length-1
+   ? "タップしてタイトルへ ▶"
+   : "画面をタップして次へ ▶";
+
+  finalHint.style.opacity = "1";
+
+ },1300);
+
+}
+
+function nextFinalMessage(){
+
+ if(finalAnimating)return;
+
+ finalAnimating = true;
+
+ finalHint.style.opacity = "0";
+
+ finalMessage.style.opacity = "0";
+
+ finalTimer = setTimeout(()=>{
+
+  finalIndex++;
+
+  if(finalIndex >= finalMessages.length){
+
+   closeFinalQuestion();
+
+   return;
+
+  }
+
+  showFinalMessage();
+
+ },1200);
+
+}
+
+function closeFinalQuestion(){
+
+ clearTimeout(finalTimer);
+
+ finalOverlay.style.display = "none";
+
+ showTitle();
+
+}
+
+finalOverlay.addEventListener(
+ "click",
+ nextFinalMessage
+);
+
+finalOverlay.addEventListener(
+ "keydown",
+ (e)=>{
+
+  if(e.key === "Enter" || e.key === " "){
+
+   e.preventDefault();
+
+   nextFinalMessage();
+
+  }
+
+ }
+);
+
+</script>
+
+</body>
+</html>
